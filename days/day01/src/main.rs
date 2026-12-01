@@ -9,6 +9,10 @@ use std::fs;
 use std::path::Path;
 use std::collections::HashMap;
 
+// Note: I run the same sorting function over the same input for both parts, 
+// but I could have just as easily saved the sorted lists and passed them to each part. 
+// I just wanted to keep each part self-contained for ease of development/practice.
+
 fn convert_input_to_sorted_list_by_appearences(input: &str) -> Vec<(u32, u32)> {
     // convert from str to list of numbers
     let list_of_numbers = input.split('\n').map(|c| c.parse::<u32>().unwrap()).collect::<Vec<_>>();
