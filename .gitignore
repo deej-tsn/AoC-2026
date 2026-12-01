@@ -1,3 +1,5 @@
 /target
 **/*.rs.bk
 .DS_Store
+/days/**/example.txt
+/days/**/*input.txt
