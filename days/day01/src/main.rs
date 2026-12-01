@@ -10,7 +10,7 @@ use std::path::Path;
 
 fn part1(input: &str) -> Option<u64> {
     let _ = input;
-    // TODO
+    println!("{:?}", input); 
     None
 }
 
