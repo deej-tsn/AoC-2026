@@ -16,7 +16,7 @@ use std::collections::HashMap;
 // Time complexity: O(n log n) for sorting, O(n) for counting, so overall O(n log n)
 //      - could stop sorting early if we only need the top 3 and bottom 3 for O(n) 
 //        but not worth extra complexity for initial rust practice
-// Space complexity: O(n) for storing the counts in a hashmap
+// Space complexity: O(n) for storing the counts in a hashmap and then a vector of counts
 
 fn convert_input_to_sorted_list_by_appearences(input: &str) -> Vec<(u32, u32)> {
     // convert from str to list of numbers
