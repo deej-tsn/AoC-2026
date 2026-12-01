@@ -19,7 +19,7 @@ AoC-2026/
 ## Daily loop
 
 ```sh
-cd /Volumes/SSD/Programming/AoC-2026
+cd working-folder
 
 # 1. paste the puzzle input
 vim days/day03/input.txt
@@ -53,19 +53,6 @@ fn main() {
 
 Returning `Option<u64>` means an unsolved part just prints `None` instead of a wrong number. `load()`
 resolves the file via `CARGO_MANIFEST_DIR`, so it works no matter where you run it from.
-
-## Adding more days
-
-Advent of Code runs 25 days. To add day 13:
-
-```sh
-mkdir -p days/day13/src
-sed 's/day12/day13/g' days/day12/Cargo.toml > days/day13/Cargo.toml
-sed 's/12/13/g' days/day12/src/main.rs > days/day13/src/main.rs
-echo '# input' > days/day13/input.txt
-echo '# example' > days/day13/example.txt
-# then add "days/day13" to the members list in the root Cargo.toml
-```
 
 ## Adding a crate (for shared helpers)
 
