@@ -1,1 +1,0 @@
-# paste puzzle input for day 11 here
