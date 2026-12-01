@@ -7,17 +7,42 @@
 
 use std::fs;
 use std::path::Path;
+use std::collections::HashMap;
+
+fn convert_input_to_sorted_list_by_appearences(input: &str) -> Vec<(u32, u32)> {
+    // convert from str to list of numbers
+    let list_of_numbers = input.split('\n').map(|c| c.parse::<u32>().unwrap()).collect::<Vec<_>>();
+
+    // populate hashmap with list of numbers
+    // (number, # of appearances of number)
+    let mut counts:HashMap<u32, u32> = HashMap::new();
+    for ele in list_of_numbers {
+        *counts.entry(ele).or_insert(0) += 1;
+    }
+
+    // turn hashmap into list and sort
+    let mut count_vec = counts.into_iter().collect::<Vec<_>>();
+    count_vec.sort_by(|a,b| b.1.cmp(&a.1));
+    return count_vec;
+}   
 
 fn part1(input: &str) -> Option<u64> {
-    let _ = input;
-    println!("{:?}", input); 
-    None
+    // convert from str to list of numbers
+    let count_vec = convert_input_to_sorted_list_by_appearences(input);
+    // take first 3 elements of sorted list and multiple together
+    let result = count_vec
+        .into_iter()
+        .take(3)
+        .map(|(value, _)| value as u64)
+        .product::<u64>();
+    Some(result)
 }
 
 fn part2(input: &str) -> Option<u64> {
-    let _ = input;
-    // TODO
-    None
+    let count_vec = convert_input_to_sorted_list_by_appearences(input);
+    // take last 3 elements of sorted list and multiple together 
+    let result = count_vec.into_iter().rev().take(3).map(|(value,_)| value as u64).product::<u64>();
+    Some(result)
 }
 
 fn main() {
