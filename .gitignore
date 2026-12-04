@@ -3,3 +3,6 @@
 .DS_Store
 /days/**/example.txt
 /days/**/*input.txt
+
+# local teaching reviews, never committed
+**/REVIEW.md
